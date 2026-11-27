@@ -2,6 +2,19 @@
 
 > original reference repo: <https://github.com/open-mmlab/mmpose>
 
+> [!IMPORTANT]
+> The code is Apache-2.0, as is mmpose (see `NOTICE.md`).
+>
+> I'm trying to get better at jax, and these are pertinent models to some other lighter research
+> work I'm doing. I don't ship any weights with this repo. Again, this is for research only. If
+> you convert anything using this repo (`rtmpose-jax convert`), you'll need to provide the license and
+> source, and both are stored in the output file that's generated.
+>
+> Some other repos in a similar gist:
+>
+> - [wasb-jax](https://github.com/johnlarkin1/wasb-jax): the WASB ball detector in Flax/JAX
+> - [rfdetr-jax](https://github.com/johnlarkin1/rfdetr-jax): RF-DETR object detection in Flax/JAX
+
 A JAX/Flax port of the **RTMPose** top-down pose estimator
 ([open-mmlab/mmpose](https://github.com/open-mmlab/mmpose), Apache-2.0): the CSPNeXt backbone
 and the SimCC head, with a converter for mmpose checkpoints and a parity check against mmpose.
@@ -106,7 +119,7 @@ Measured on 2026-11-27, same machine and versions, on the "body7" 256x192 checkp
 
 On noise inputs the trained logits span roughly -0.36 to 0.28. The checkpoints pickle a few
 NumPy objects in their metadata, which the loader allows explicitly while keeping
-`weights_only=True`. See the licence section before using these weights for anything.
+`weights_only=True`. See the note at the top before using these weights for anything.
 
 ## Speed
 
@@ -119,20 +132,6 @@ NumPy objects in their metadata, which the loader allows explicitly while keepin
 
 On this CPU the port is level with PyTorch for Tiny and about 1.9 times slower for Medium. It
 has not been profiled or tuned. **No GPU or Apple Silicon numbers have been measured.**
-
-## Weights and licences
-
-The code is Apache-2.0, as is mmpose (see `NOTICE.md`).
-
-I'm trying to get better at jax, and these are pertinent models to some other lighter research
-work I'm doing. I don't ship any weights with this repo. Again, this is for research only. If
-you convert anything using this repo (`rtmpose-jax convert`), you'll need to provide the license and
-source, and both are stored in the output file that's generated.
-
-Some other repos in a similar gist:
-
-- [wasb-jax](https://github.com/johnlarkin1/wasb-jax): the WASB ball detector in Flax/JAX
-- [rfdetr-jax](https://github.com/johnlarkin1/rfdetr-jax): RF-DETR object detection in Flax/JAX
 
 ## Development
 
@@ -161,5 +160,4 @@ Inference is unaffected.
 
 ## Authorship
 
-Written by John Larkin with substantial help from Claude, Anthropic's AI model, which wrote much of
-the code.
+curated by me and claude
